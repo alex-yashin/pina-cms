@@ -55,7 +55,7 @@ class ResourceTreeGateway extends TableDataGateway
 
         $resourceTable = ResourceGateway::instance()->getTable();
 
-        return [
+        return array_merge(parent::getTriggers(), [
             [
                 $resourceTable,
                 'after insert',
@@ -102,7 +102,7 @@ class ResourceTreeGateway extends TableDataGateway
                     DELETE FROM resource_tree WHERE parent_id = OLD.id;
                 '
             ],
-        ];
+        ]);
     }
 
 

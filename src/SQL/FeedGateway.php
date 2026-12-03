@@ -38,10 +38,10 @@ class FeedGateway extends TableDataGateway
 
     public function getTriggers()
     {
-        return [
+        return array_merge(parent::getTriggers(), [
             $this->makeInsertTrigger('feed'),
             $this->makeUpdateTrigger(),
-        ];
+        ]);
     }
 
     public function firstFeedOrFail(): Feed

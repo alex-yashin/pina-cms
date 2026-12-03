@@ -39,7 +39,7 @@ class ResourceUrlGateway extends TableDataGateway
     {
         $resourceTable = ResourceGateway::instance()->getTable();
 
-        return [
+        return array_merge(parent::getTriggers(), [
             [
                 $resourceTable,
                 'after insert',
@@ -84,6 +84,6 @@ class ResourceUrlGateway extends TableDataGateway
                 'after delete',
                 'DELETE FROM resource_url WHERE id = OLD.id;'
             ],
-        ];
+        ]);
     }
 }

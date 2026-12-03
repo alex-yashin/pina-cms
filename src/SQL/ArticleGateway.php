@@ -48,7 +48,7 @@ class ArticleGateway extends TableDataGateway
 
     public function getTriggers()
     {
-        return [
+        return array_merge(parent::getTriggers(), [
             [
                 $this->getTable(),
                 'before insert',
@@ -56,14 +56,14 @@ class ArticleGateway extends TableDataGateway
             ],
             $this->makeInsertTrigger('article', 'feed_id'),
             $this->makeUpdateTrigger('feed_id'),
-        ];
+        ]);
     }
 
     public function getForeignKeys()
     {
-        return [
+        return array_merge(parent::getForeignKeys(), [
             (new ForeignKey('feed_id'))->references(FeedGateway::instance()->getTable(), 'id'),
-        ];
+        ]);
     }
 
     public function firstArticleOrFail(): Article

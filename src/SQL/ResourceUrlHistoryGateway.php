@@ -38,7 +38,7 @@ class ResourceUrlHistoryGateway extends TableDataGateway
     {
         $urlTable = ResourceUrlGateway::instance()->getTable();
 
-        return [
+        return array_merge(parent::getTriggers(), [
             [
                 $urlTable,
                 'after update',
@@ -58,6 +58,6 @@ class ResourceUrlHistoryGateway extends TableDataGateway
                     END IF;
                 '
             ],
-        ];
+        ]);
     }
 }

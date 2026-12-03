@@ -66,7 +66,7 @@ class ResourceGateway extends TableDataGateway
 
     public function getTriggers()
     {
-        return [
+        return array_merge(parent::getTriggers(), [
             [
                 $this->getTable(),
                 'before insert',
@@ -78,14 +78,14 @@ class ResourceGateway extends TableDataGateway
                 'before update',
                 "SET NEW.slug=IF(NEW.slug IS NULL OR (NEW.slug='' AND NEW.parent_id IS NOT NULL),UUID(),NEW.slug)"
             ],
-        ];
+        ]);
     }
 
     public function getForeignKeys()
     {
-        return [
+        return array_merge(parent::getForeignKeys(), [
             (new ForeignKey('parent_id'))->references(ResourceGateway::instance()->getTable(), 'id'),
-        ];
+        ]);
     }
 
     public function withUrl()
