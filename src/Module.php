@@ -4,7 +4,9 @@
 namespace PinaCMS;
 
 use Pina\Router;
+use Pina\Mcp\ToolRegistry;
 use PinaCMS\Endpoints\ArticleEndpoint;
+use PinaCMS\Mcp\CmsToolset;
 use PinaCMS\Endpoints\FeedEndpoint;
 use PinaCMS\Endpoints\ResourceManagementEndpoint;
 use PinaCMS\Endpoints\SitemapEndpoint;
@@ -49,6 +51,10 @@ class Module implements ModuleInterface
             $router->registerDispatcher(new Dispatcher());
 
             Media::allowMimeType('application/zip');
+        });
+
+        App::onLoad(ToolRegistry::class, function (ToolRegistry $registry) {
+            App::load(CmsToolset::class)->register($registry);
         });
     }
 
